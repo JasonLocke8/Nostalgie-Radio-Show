@@ -1,0 +1,7 @@
+{
+  "name": "nostalgie",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "react-vite"
+}
