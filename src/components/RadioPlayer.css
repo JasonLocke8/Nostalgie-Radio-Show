@@ -1,0 +1,136 @@
+/* Nostalgie Radio Show */
+
+.nrs-player-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+  
+  /* Background with overlay */
+  background-image: url('/assets/discogirando.gif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Dark overlay for better contrast */
+.nrs-player-wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg, 
+    rgba(0, 0, 0, 0.45) 0%, 
+    rgba(20, 20, 40, 0.55) 50%,
+    rgba(0, 0, 0, 0.45) 100%
+  );
+  backdrop-filter: blur(1px);
+  z-index: 0;
+}
+
+/* Glass morphism card */
+.nrs-glass-card {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  width: 100%;
+  padding: 40px 32px;
+  border-radius: 32px;
+  
+  /* Glassmorphism effect */
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  
+  /* Borders and shadows */
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 
+    0 30px 80px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2);
+  
+  /* Glossy highlight */
+  position: relative;
+}
+
+/* Top glossy reflection */
+.nrs-glass-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  border-radius: 32px 32px 0 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.12) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Subtle glow effect */
+.nrs-glass-card::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 32px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    transparent 40%,
+    transparent 60%,
+    rgba(255, 255, 255, 0.05)
+  );
+  z-index: -1;
+  opacity: 0.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+  .nrs-glass-card {
+    padding: 32px 24px;
+    border-radius: 28px;
+    max-width: 100%;
+  }
+  
+  .nrs-glass-card::before {
+    border-radius: 28px 28px 0 0;
+  }
+  
+  .nrs-glass-card::after {
+    border-radius: 28px;
+  }
+}
+
+/* Animation for live badge pulse */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* Remove old unused styles */
+.nrs-player,
+.nrs-left,
+.nrs-right,
+.nrs-meta,
+.nrs-track,
+.nrs-title,
+.nrs-sep,
+.nrs-artist,
+.nrs-power,
+.nrs-footnote,
+.nrs-socials,
+.nrs-social {
+  display: none;
+}
